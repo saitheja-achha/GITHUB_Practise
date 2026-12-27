@@ -1,0 +1,22 @@
+name: Executing jobs in sequential
+on: workflow_dispatch
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Executing Job 1"
+
+  job2:
+    needs: job1 # here this is the catch point
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Executing Job 2"
+
+  job3:
+    needs: job2
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Executing Job 3"
+
+# you have to use needs keywords to execute in sequentially
+# if one job fails it will not execute the second one
