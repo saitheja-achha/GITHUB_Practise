@@ -1,4 +1,4 @@
-name: executing multi commands
+name: Executing multi commands
 on: workflow_dispatch
 
 jobs:
