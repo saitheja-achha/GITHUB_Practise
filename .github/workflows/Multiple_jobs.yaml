@@ -1,0 +1,32 @@
+name: Test Project with Multiple Jobs
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Install node js
+        uses: actions/setup-node@v3
+      - name: Install dependencies
+        run: npm install
+      - name: Run Test
+        run: npm test
+  # the belwo one is the second job named deploy
+  # in same work flow you can run multiple jobs and each job can use either same runner or different runner
+  # By default jobs will execute in parallel
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Install node js
+        uses: actions/setup-node@v3
+      - name: Install dependencies
+        run: npm install
+      - name: Run Test
+        run: npm run build
+      - name: deploy
+        run: echo "deploying...."
+  
