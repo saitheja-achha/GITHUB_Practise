@@ -1,0 +1,19 @@
+name: Actions in Git Hub
+on: workflow_dispatch
+
+jobs:
+  first_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download source code
+        uses: actions/checkout@v4
+        # this line will uses the existing action called as actions/checkout@v4 which will download the source code to the and keep it in the runners
+        # here source code means code in my github
+        # here our runner is ubuntu-latest
+      - name: java setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build Project
+        run: mvn clean install
