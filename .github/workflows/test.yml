@@ -10,6 +10,6 @@ jobs:
       - name: Install node js
         uses: actions/setup-node@v3
       - name: Install dependencies
-        run: npn cli
+        run: npm cli
       - name: Run Test
         run: npn test
