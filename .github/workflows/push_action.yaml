@@ -1,6 +1,6 @@
 name: Push Event
 on: push
-
+# this workflow is automatically executed when the commit/push is happened
 jobs:
   first_job:
     runs-on: ubuntu-latest
