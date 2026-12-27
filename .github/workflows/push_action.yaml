@@ -1,0 +1,9 @@
+name: Push Event
+on: push
+
+jobs:
+  first_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: start the Execution
+        run: echo "started after push event is triggered"
