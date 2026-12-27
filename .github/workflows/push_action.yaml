@@ -1,6 +1,9 @@
 name: Push Event
-# on: push
-on: workflow_dispatch
+# on: push -->this you can also write like below
+on:
+  push:
+    paths-ignore: #this is the additional filter which will ignore the workflow execution if we make any changes in the specified path and commit
+      - ".github/workflows/*"
 # this workflow is automatically executed when the commit/push is happened
 jobs:
   first_job:
