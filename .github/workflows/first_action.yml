@@ -1,0 +1,11 @@
+name: First GHA Execution
+on: workflow_dispatch
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: start the step
+        run: echo "step started"
+      - name: end the step
+        run: echo "end the step"
