@@ -1,0 +1,12 @@
+name: executing multi commands
+on: workflow_dispatch
+
+jobs:
+  fist-job:    #this is the name of the job, you can give anything
+    runs-on: ubuntu-latest
+    steps:
+      - name: executing multi commands  #this is the name of the 1st step inside the steps
+        run: |
+          echo "step started"
+          echo "end the step"
+  
