@@ -1,0 +1,21 @@
+name: Outputs Example within the step
+
+on: workflow_dispatch
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create output
+        id: user # it is a unique ientifer of the step
+        run: echo "username=Sai" >> "$GITHUB_OUTPUT"  # here we are creating the username=sai and appending to the GITHUB_OUTPUT
+      # $GITHUB_OUTPUT" is Special GitHub Actions file used to set step outputs
+
+      - name: Read output
+        run: echo "Username is ${{ steps.user.outputs.username }}"
+
+# - steps means we are accessing a step.
+# - user refers to the step ID.
+# - outputs means we want its output.
+# - username is the output name.
