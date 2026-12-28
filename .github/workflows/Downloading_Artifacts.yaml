@@ -44,6 +44,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: uploaded Articats  #This name must match the artifact name used during uploading.
+      - name: Check downloaded files
+        run: ls -R
       - name: Deploy this project
         run: echo "deploying...."
   
