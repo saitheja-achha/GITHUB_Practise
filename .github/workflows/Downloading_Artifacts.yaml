@@ -2,8 +2,9 @@ name: Downloading Articats Automatically
 on:
   workflow_dispatch:
   push:
-    paths-ignore:
+    paths-ignore: |
       ".github/workflows/*"
+      "!.github/workflows/Downloading_Artifacts.yaml"
 
 jobs:
   test:
