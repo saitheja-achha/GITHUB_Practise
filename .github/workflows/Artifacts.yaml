@@ -1,0 +1,40 @@
+name: Uploading Articats
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Install node js
+        uses: actions/setup-node@v3
+      - name: Install dependencies
+        run: npm install
+      - name: Run Test
+        run: npm test
+  build:
+    needs: test  # This will execute only after the test job passes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Install node js
+        uses: actions/setup-node@v3
+      - name: Install dependencies
+        run: npm install
+      - name: Run Test
+        run: npm run build
+      - name: Upload Artifacts
+        uses: actions/upload-artifacts@v4  # This action is the key to upload the artifacts
+        with:
+          name: uploaded Articats #This is the name of the ientifier and this can be anything
+          path: dist
+        
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy this project
+        run: echo "deploying...."
+  
