@@ -42,7 +42,7 @@ jobs:
       - name: Downloading the Artifacts
         uses: actions/download-artifact@v3
         with:
-          name: Upload Artifacts  #This name must match the artifact name used during uploading.
+          name: uploaded Articats  #This name must match the artifact name used during uploading.
       - name: Deploy this project
         run: echo "deploying...."
   
