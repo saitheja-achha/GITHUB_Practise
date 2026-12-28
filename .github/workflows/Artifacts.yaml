@@ -1,5 +1,5 @@
 name: Uploading Articats
-on: workflow_dispatch
+on: [workflow_dispatch, push]
 
 jobs:
   test:
@@ -26,7 +26,7 @@ jobs:
       - name: Run Test
         run: npm run build
       - name: Upload Artifacts
-        uses: actions/upload-artifacts@v4  # This action is the key to upload the artifacts
+        uses: actions/upload-artifact@v4  # This action is the key to upload the artifacts
         with:
           name: uploaded Articats #This is the name of the ientifier and this can be anything
           path: dist
