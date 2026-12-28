@@ -33,7 +33,7 @@ jobs:
         uses: actions/upload-artifact@v4  # This action is the key to upload the artifacts
         with:
           name: uploaded Articats #This is the name of the ientifier and this can be anything
-          path: dist
+          path: dist  # This tells the GHA which path contents to upload. GitHub Actions uploads the contents of the dist folder as an artifact.
         
   deploy:
     needs: build
