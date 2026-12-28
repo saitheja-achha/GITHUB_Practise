@@ -30,7 +30,7 @@ jobs:
       - name: Run Test
         run: npm run build
       - name: Upload Artifacts
-        uses: actions/upload-artifact@v4  # This action is the key to upload the artifacts
+        uses: actions/upload-artifact@v3  # This action is the key to upload the artifacts
         with:
           name: uploaded Articats #This is the name of the ientifier and this can be anything
           path: dist  # This tells the GHA which path contents to upload. GitHub Actions uploads the contents of the dist folder as an artifact.
@@ -39,8 +39,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Downloading the Articacts
-        uses: actions/download-artifact@v4
+      - name: Downloading the Artifacts
+        uses: actions/download-artifact@v3
         with:
           name: Upload Artifacts  #This name must match the artifact name used during uploading.
       - name: Deploy this project
