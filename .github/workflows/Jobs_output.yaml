@@ -1,0 +1,23 @@
+name: Job Outputs Example
+
+on: workflow_dispatch
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    outputs: # for jobs output we have to use outputs: keyword
+      myname: ${{ steps.user.outputs.username }} #this myname keyword is upto you
+
+    steps:
+      - name: Create output
+        id: user
+        run: echo "username=Sai" >> "$GITHUB_OUTPUT"
+
+  second-job:
+    needs: first-job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Read output
+        run: echo "Username is ${{ needs.first-job.outputs.myname }}"
