@@ -13,3 +13,5 @@ jobs:
       - name: Second step
         if: ${{ runner.os == 'Linux' }}
         run: echo "Executing second step"
+
+# runner.os is a GitHub Actions context property. It tells you which operating system the runner is using.
