@@ -1,0 +1,29 @@
+# Environment variables are used to store values that you want to reuse in your workflow.
+
+name: Environmental Variables
+on: workflow_dispatch
+
+# These are the environmental variables
+env:
+  Browser: Chrome
+  Application: Webex
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the Environmental variables
+        run: |
+          echo "Browser is $Broswer"
+          echo "Application is $Application"
+          
+
+
+  # You can define enviromnetal variables at 3 levels at workflow level, at job level and at step level
+  # If we define the same variable at different variables, the prority goes to the step level
+#   #Priority:
+# 1. Step-level env
+# 2. Job-level env
+# 3. Workflow-level env
+
+# At the job level, define env below the job name and before runs-on. YAML also allows env after runs-on. Both are valid.
