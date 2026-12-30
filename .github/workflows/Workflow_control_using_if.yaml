@@ -1,0 +1,15 @@
+name: Workflow Control Example using IF
+
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: First step
+        run: echo "Executing first step"
+
+      - name: Second step
+        if: ${{ runner.os == 'Linux' }}
+        run: echo "Executing second step"
