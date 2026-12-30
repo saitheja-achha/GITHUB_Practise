@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Print the Environmental variables
         run: |
-          echo "Browser is $Broswer"
+          echo "Browser is $Browser"
           echo "Application is $Application"
           
 
@@ -27,3 +27,6 @@ jobs:
 # 3. Workflow-level env
 
 # At the job level, define env below the job name and before runs-on. YAML also allows env after runs-on. Both are valid.
+# Job level enviromnemtal variables are only accessible in that job
+# Step level environmental variables are accessible in only that step
+# Work flow level environmetal variables will have accessible across the workflow
